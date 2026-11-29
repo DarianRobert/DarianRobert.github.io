@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://darianrobert.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Darian Robert | Graduate Software Developer">
-  <meta property="og:description" content="Practical software. Curious thinking. C#/.NET applications, Python research, team leadership and tutoring.">
+  <meta property="og:description" content="C# and Python projects, Honours research and a one-page CV from Darian Robert, a graduate developer in Durban.">
   <meta property="og:url" content="https://darianrobert.github.io/">
   <meta property="og:image" content="https://darianrobert.github.io/images/social-preview.png">
   <meta property="og:image:width" content="1200">
@@ -70,16 +70,16 @@
 
     <section class="section work-section" id="work" aria-labelledby="work-title">
       <div class="container">
-        <div class="section-heading heading-row"><div><h2 id="work-title">Projects</h2></div><p class="section-intro">A Windows study app I designed, software my team built for a stationery distributor, and my Honours research.</p></div>
-        <p class="team-note">Known Sky is my personal project. The university projects link to my GitHub copies, with credits for the teams that built them.</p>
+        <div class="section-heading heading-row"><div><h2 id="work-title">Projects</h2></div><p class="section-intro">A Windows study app, an ASP.NET Core demo, and projects I worked on with my university teams.</p></div>
+        <p class="team-note">I designed Known Sky as a personal project. The university project repositories credit the teams that built them.</p>
         <div class="work-toolbar" id="work-toolbar" hidden>
           <div class="filter-list" role="group" aria-label="Filter projects">
-            <button type="button" data-filter="all" aria-pressed="true">All work <span>10</span></button>
+            <button type="button" data-filter="all" aria-pressed="true">All work <span>11</span></button>
             <button type="button" data-filter="software" aria-pressed="false">Software</button>
             <button type="button" data-filter="ml" aria-pressed="false">ML &amp; vision</button>
             <button type="button" data-filter="systems" aria-pressed="false">Algorithms &amp; systems</button>
           </div>
-          <p id="filter-count" role="status" aria-live="polite" aria-atomic="true">Showing 10 projects</p>
+          <p id="filter-count" role="status" aria-live="polite" aria-atomic="true">Showing 11 projects</p>
         </div>
         <div class="featured-projects" id="featured-projects">
           <article class="project-feature" data-category="software" aria-labelledby="known-sky-title">
@@ -155,49 +155,56 @@
           </article>
         </div>
         <div class="more-work" id="more-work">
-          <div class="more-work-heading"><h3>Other university projects</h3></div>
+          <div class="more-work-heading"><h3>More projects</h3></div>
           <div class="project-grid" id="project-grid">
+            <article class="project-card" data-category="software" aria-labelledby="reconciliation-title">
+              <div class="card-top"><span>ASP.NET Core demo</span></div><h4 id="reconciliation-title">Transaction Reconciliation</h4>
+              <p>Compares a bank statement CSV with a ledger CSV. It flags missing entries and leaves ambiguous matches for review.</p>
+              <ul class="tags" aria-label="Technologies"><li>C#</li><li>ASP.NET Core</li><li>xUnit</li><li>Docker</li></ul>
+              <details class="project-details"><summary>Sample data and tests <span aria-hidden="true">+</span></summary><div><p>The demo uses fictional transactions. GitHub Actions builds the Docker image and tests the running API.</p><p><a href="https://github.com/DarianRobert/transaction-reconciliation/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer">View the automated checks</a>.</p></div></details>
+              <a class="card-link" href="https://github.com/DarianRobert/transaction-reconciliation" aria-label="View Transaction Reconciliation source and setup" target="_blank" rel="noopener noreferrer">View source and setup <span aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+            </article>
             <article class="project-card" data-category="ml" aria-labelledby="action-title">
-              <div class="card-top"><span>ML &amp; vision</span><span>04</span></div><h4 id="action-title">Human Action Recognition</h4>
+              <div class="card-top"><span>ML &amp; vision</span></div><h4 id="action-title">Human Action Recognition</h4>
               <p>Comparing recurrent, transformer and state-space models for six actions in KTH video clips, using MobileNetV2 features.</p>
               <ul class="tags" aria-label="Technologies"><li>Python</li><li>PyTorch</li><li>OpenCV</li><li>Optuna</li></ul>
               <details class="project-details"><summary>My contribution <span aria-hidden="true">+</span></summary><div><p>I helped build the team's action-recognition model. We kept clips from the same person within one split to reduce data leakage. The final notebook reports performance on the validation split.</p></div></details>
-              <a class="card-link" href="https://github.com/DarianRobert/Human-Action-Recognition" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+              <a class="card-link" href="https://github.com/DarianRobert/Human-Action-Recognition" aria-label="View Human Action Recognition project" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
             </article>
             <article class="project-card" data-category="ml" aria-labelledby="cardio-title">
-              <div class="card-top"><span>Machine learning</span><span>05</span></div><h4 id="cardio-title">Cardiovascular Disease Classification</h4>
+              <div class="card-top"><span>Machine learning</span></div><h4 id="cardio-title">Cardiovascular Disease Classification</h4>
               <p>A comparative study of Decision Trees, SVM and ensembles, with feature selection, cross-validation and SHAP explanations.</p>
               <ul class="tags" aria-label="Technologies"><li>Python</li><li>scikit-learn</li><li>Pandas</li><li>SHAP</li></ul>
               <details class="project-details"><summary>My contribution <span aria-hidden="true">+</span></summary><div><p>I explored the dataset and helped write the literature review and report. Our Soft Voting ensemble reached 73.45% accuracy on the held-out set, with a ROC-AUC of 0.7935.</p><figure class="detail-figure"><img src="images/CardiovascularDiseaseROC.png" width="784" height="584" alt="Reported ROC curves comparing Decision Tree, SVM and Soft Voting classifiers" loading="lazy"><figcaption>ROC comparison from the team report.</figcaption></figure></div></details>
-              <a class="card-link" href="https://github.com/DarianRobert/Cardiovascular-Disease-Classification" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+              <a class="card-link" href="https://github.com/DarianRobert/Cardiovascular-Disease-Classification" aria-label="View Cardiovascular Disease Classification project" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
             </article>
             <article class="project-card" data-category="systems" aria-labelledby="lab-title">
-              <div class="card-top"><span>Optimisation</span><span>06</span></div><h4 id="lab-title">Campus Lab Space Optimiser</h4>
+              <div class="card-top"><span>Optimisation</span></div><h4 id="lab-title">Campus Lab Space Optimiser</h4>
               <p>Allocating university labs while respecting capacity and software requirements, using a greedy baseline followed by hill climbing.</p>
               <ul class="tags" aria-label="Technologies"><li>Python</li><li>Greedy algorithms</li><li>Local search</li></ul>
               <details class="project-details"><summary>Project context <span aria-hidden="true">+</span></summary><div><p>We used a greedy algorithm to find an allocation that met the requirements, then used hill climbing to reduce the number of empty seats.</p></div></details>
-              <a class="card-link" href="https://github.com/DarianRobert/Campus-Lab-Space-Optimiser" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+              <a class="card-link" href="https://github.com/DarianRobert/Campus-Lab-Space-Optimiser" aria-label="View Campus Lab Space Optimiser project" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
             </article>
             <article class="project-card" data-category="software" aria-labelledby="dungeon-title">
-              <div class="card-top"><span>Game development</span><span>07</span></div><h4 id="dungeon-title">Dungeon Descent</h4>
+              <div class="card-top"><span>Game development</span></div><h4 id="dungeon-title">Dungeon Descent</h4>
               <p>A Windows dungeon game with character classes, battles, exploration and story choices, combining C++ gameplay with a graphical interface.</p>
               <ul class="tags" aria-label="Technologies"><li>C++ / CLI</li><li>Windows Forms</li><li>SFML</li></ul>
               <details class="project-details"><summary>My contribution <span aria-hidden="true">+</span></summary><div><p>I helped develop the game with my university team. We used C++ classes for characters and rooms, Windows Forms for the interface, and SFML for graphics and audio.</p></div></details>
-              <a class="card-link" href="https://github.com/DarianRobert/Dungeon-Descent" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+              <a class="card-link" href="https://github.com/DarianRobert/Dungeon-Descent" aria-label="View Dungeon Descent project" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
             </article>
             <article class="project-card" data-category="systems" aria-labelledby="ontology-title">
-              <div class="card-top"><span>Knowledge representation</span><span>08</span></div><h4 id="ontology-title">Cloud Security Ontology</h4>
+              <div class="card-top"><span>Knowledge representation</span></div><h4 id="ontology-title">Cloud Security Ontology</h4>
               <p>A queryable knowledge model connecting cloud assets, threats, controls and compliance concepts through formal relationships.</p>
               <ul class="tags" aria-label="Technologies"><li>OWL / RDF</li><li>SPARQL</li><li>Protégé</li><li>HermiT</li></ul>
               <details class="project-details"><summary>My contribution <span aria-hidden="true">+</span></summary><div><p>I helped design the ontology. It lets users query and infer relationships between cloud assets, vulnerabilities, threat actors, controls and compliance requirements.</p></div></details>
-              <a class="card-link" href="https://github.com/DarianRobert/Cloud-Security-Ontology" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+              <a class="card-link" href="https://github.com/DarianRobert/Cloud-Security-Ontology" aria-label="View Cloud Security Ontology project" target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
             </article>
             <article class="project-card" data-category="systems" aria-labelledby="soil-title">
-              <div class="card-top"><span>IoT · Embedded systems</span><span>09</span></div><h4 id="soil-title">Soil Moisture Monitoring</h4>
+              <div class="card-top"><span>IoT · Embedded systems</span></div><h4 id="soil-title">Soil Moisture Monitoring</h4>
               <p>A team IoT system with Arduino sensor firmware and a Raspberry Pi Flask dashboard for live readings, measured watering guidance and history.</p>
               <ul class="tags" aria-label="Technologies"><li>Arduino</li><li>Raspberry Pi</li><li>Python</li><li>Flask</li><li>SQLite</li></ul>
               <details class="project-details"><summary>Project context <span aria-hidden="true">+</span></summary><div><p>The dashboard uses calibrated readings and watering trials to suggest how much water to add by hand. The repository has the firmware, dashboard code, simulation, tests and setup guides. <a href="https://github.com/DarianRobert/Soil-Moisture-Monitoring/blob/master/docs/Soil_Moisture_Monitoring_Report.pdf" target="_blank" rel="noopener noreferrer">Read the project report</a>.</p><figure class="detail-figure"><img src="images/SoilMoisturePrototype.jpeg" width="1280" height="720" alt="Team prototype connecting a soil probe, Arduino Uno and Raspberry Pi 5" loading="lazy"><figcaption>The team's soil-monitoring prototype.</figcaption></figure></div></details>
-              <a class="card-link" href="https://github.com/DarianRobert/Soil-Moisture-Monitoring" target="_blank" rel="noopener noreferrer">View source code <span aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
+              <a class="card-link" href="https://github.com/DarianRobert/Soil-Moisture-Monitoring" aria-label="View Soil Moisture Monitoring project" target="_blank" rel="noopener noreferrer">View source code <span aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a>
             </article>
           </div>
         </div>

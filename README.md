@@ -16,7 +16,7 @@ The desktop layout expands to 1,480px, with larger text and more space inside pr
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Introduction, About, ten project groups, skills, background and contact |
+| `index.html` | Introduction, About, eleven project groups, skills, background and contact |
 | `resume.html` | Online résumé with print and one-page PDF download options |
 | `style.css` | Shared layout, responsive, reduced-motion and print styles |
 | `script.js` | Mobile navigation, project filtering, current section and print controls |
@@ -39,7 +39,7 @@ Open `http://localhost:8000` in your browser. Stop the server with Ctrl+C. Googl
 The CSS and JavaScript links in both HTML pages include a content version. Refresh those version strings when changing the assets so returning visitors receive the update.
 
 - Edit project articles in `index.html`. Set `data-category` to `software`, `ml` or `systems` for filtering. JavaScript calculates the total; also update the initial all-work count and status text when changing the number of projects.
-- DnD Trading's application and website form one project group. Known Sky is a separate personal desktop project.
+- DnD Trading's application and website form one project group. Known Sky is a personal desktop project. Transaction Reconciliation is an ASP.NET Core demo.
 - Keep technologies, results and contributions consistent with the project READMEs. Preserve team attribution and avoid implying sole authorship or production deployment.
 - Honours is in progress. Update the portfolio and résumé together when the final outcome is confirmed.
 - The banknote sample comes from `test_images/R10/1.jpg` in [SA Banknote Recognition](https://github.com/DarianRobert/SA-Banknote-Recognition). The DnD diagram is an architecture overview, not an application screenshot.
