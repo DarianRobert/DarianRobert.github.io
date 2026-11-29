@@ -1,6 +1,6 @@
-# Darian Robert — Portfolio
+# Darian Robert's portfolio
 
-Source for my [portfolio](https://darianrobert.github.io/), hosted on GitHub Pages. It introduces my background, skills, personal software and university team projects, with links to my GitHub repositories.
+The source for my [portfolio](https://darianrobert.github.io/) and [online CV](https://darianrobert.github.io/resume.html). The site is hosted on GitHub Pages.
 
 ## Known Sky
 
