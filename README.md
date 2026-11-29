@@ -1,6 +1,6 @@
 # Darian Robert — Portfolio
 
-Source for my [portfolio](https://darianrobert.github.io/), hosted on GitHub Pages. It introduces my background, skills and university team projects, with links to my GitHub repositories.
+Source for my [portfolio](https://darianrobert.github.io/), hosted on GitHub Pages. It introduces my background, skills, personal software and university team projects, with links to my GitHub repositories.
 
 ## Built with
 
@@ -10,8 +10,8 @@ The desktop layout expands to 1,480px, with larger text and more space inside pr
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Introduction, About, nine project groups, skills, background and contact |
-| `resume.html` | Résumé with a print / Save as PDF option |
+| `index.html` | Introduction, About, ten project groups, skills, background and contact |
+| `resume.html` | Online résumé with print and one-page PDF download options |
 | `style.css` | Shared layout, responsive, reduced-motion and print styles |
 | `script.js` | Mobile navigation, project filtering, current section and print controls |
 | `favicon.svg` | Portfolio monogram |
@@ -33,11 +33,11 @@ Open `http://localhost:8000` in your browser. Stop the server with Ctrl+C. Googl
 The CSS and JavaScript links in both HTML pages include a content version. Refresh those version strings when changing the assets so returning visitors receive the update.
 
 - Edit project articles in `index.html`. Set `data-category` to `software`, `ml` or `systems` for filtering. JavaScript calculates the total; also update the initial all-work count and status text when changing the number of projects.
-- DnD Trading's application and website form one project group. Nine groups link to ten project repositories.
+- DnD Trading's application and website form one project group. Known Sky is a separate personal desktop project.
 - Keep technologies, results and contributions consistent with the project READMEs. Preserve team attribution and avoid implying sole authorship or production deployment.
 - Honours is in progress. Update the portfolio and résumé together when the final outcome is confirmed.
 - The banknote sample comes from `test_images/R10/1.jpg` in [SA Banknote Recognition](https://github.com/DarianRobert/SA-Banknote-Recognition). The DnD diagram is an architecture overview, not an application screenshot.
-- Existing unused project illustrations remain in `images/`. Current project imagery uses the banknote test sample, cardiovascular report plot and soil-moisture prototype photograph.
+- Existing unused project illustrations remain in `images/`. Current project imagery uses the Known Sky orbit preview, the banknote test sample, cardiovascular report plot and soil-moisture prototype photograph.
 
 ## Check before publishing
 

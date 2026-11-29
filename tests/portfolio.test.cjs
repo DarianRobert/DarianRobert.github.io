@@ -35,7 +35,7 @@ test('project filters show the matching cards and update their counts', () => {
   const { dom, document } = openPage();
   try {
     const projects = [...document.querySelectorAll('[data-category]')];
-    assert.equal(projects.length, 9);
+    assert.equal(projects.length, 10);
     for (const category of ['software', 'ml', 'systems', 'all']) {
       click(document, `[data-filter="${category}"]`);
       const visible = projects.filter(project => !project.hidden);
