@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <AssemblyName>KnownSky</AssemblyName>
+    <Version>1.5.1</Version>
+    <Product>Known Sky</Product>
+    <AssemblyTitle>Known Sky</AssemblyTitle>
+    <Description>An offline visual study atlas for Windows.</Description>
+    <ApplicationIcon>Art\knownsky.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="KnownSky.WindowsChecks" />
+    <ProjectReference Include="..\KnownSky.Core\KnownSky.Core.csproj" />
+    <None Include="../../Examples/Graduate_Software_Engineering_Handbook.knownsky" Link="Examples/Graduate_Software_Engineering_Handbook.knownsky" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Resource Include="Art\*.png;Art\*.jpg;Art\*.ico;Fonts\*.ttf" />
+  </ItemGroup>
+  <!-- The SVG renderer imports the standard VC runtime name. WPF already
+       distributes the matching Microsoft binary with a WPF-specific suffix. -->
+  <Target Name="IncludeSvgRuntimeAlias" BeforeTargets="GenerateSingleFileBundle"
+          DependsOnTargets="PrepareForBundle" Condition="'$(SelfContained)' == 'true' and '$(RuntimeIdentifier)' == 'win-x64'">
+    <ItemGroup>
+      <_DesktopCrt Include="@(FilesToBundle)" Condition="'%(FilesToBundle.RelativePath)' == 'vcruntime140_cor3.dll'"/>
+      <FilesToBundle Include="@(_DesktopCrt)" RelativePath="vcruntime140.dll"/>
+    </ItemGroup>
+  </Target>
+</Project>

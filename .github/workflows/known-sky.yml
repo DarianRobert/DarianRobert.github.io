@@ -1,0 +1,77 @@
+name: Known Sky for Windows
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/known-sky/**'
+      - '.github/workflows/known-sky.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: known-sky-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: projects/known-sky
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build and test the study atlas
+        run: |
+          dotnet build KnownSky.sln -c Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet run --no-build --project checks/KnownSky.Checks.csproj -c Release
+      - name: Publish the Windows application
+        run: |
+          dotnet publish src/KnownSky/KnownSky.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o "$env:RUNNER_TEMP/known-sky"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $zip = "$env:RUNNER_TEMP/Known_Sky_Windows_x64.zip"
+          git archive --format=zip "--output=$zip" HEAD:projects/known-sky
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Compress-Archive -LiteralPath "$env:RUNNER_TEMP/known-sky/KnownSky.exe" -Update -DestinationPath $zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: known-sky-windows
+          path: ${{ runner.temp }}/Known_Sky_Windows_x64.zip
+          retention-days: 3
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: known-sky-windows
+      - name: Attach the package to its GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python3 -c "import xml.etree.ElementTree as E; print(E.parse('projects/known-sky/src/KnownSky/KnownSky.csproj').findtext('.//Version'))")
+          tag="known-sky-v$version"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" Known_Sky_Windows_x64.zip --target "$GITHUB_SHA" --title "Known Sky $version" --notes "Extract the Windows x64 package and open KnownSky.exe. The C# source, examples and third-party notices are included."
+          fi
+
+  windows-interface:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Exercise the Windows interface
+        run: dotnet run --project projects/known-sky/windows-checks/KnownSky.WindowsChecks.csproj -c Release

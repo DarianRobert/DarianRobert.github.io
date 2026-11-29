@@ -1,0 +1,72 @@
+KNOWN SKY 1.5.1  |  WINDOWS x64
+
+Close any older Known Sky or Sidereal window, extract this ZIP into a new folder and run
+KnownSky.exe. The runtime is included. The title bar says Known Sky 1.5.1.
+
+Try the new study tools
+  Open a lesson and press F11 for full-width notes. Open any note image to
+  add arrows, labels, highlights or pen marks. Save annotations when done.
+  With the handbook open, choose Constellations > First 30 minutes. Next
+  takes you through pages 2, 4 and 15 in order.
+  In a topic's notes, + Question lets you create recall, fill-in-the-blank
+  and multiple-choice cards. The practice atlas includes examples under
+  Bayes’ theorem and Confusion matrix.
+  Choose Workspace > Exam or interview planner to schedule study and
+  revision on your available evenings. Save plan keeps your changes.
+  Workspace > Map motion and zoom includes quieter and low-power presets.
+  F6 focuses the accessible map. F1 opens the keyboard shortcut reference.
+  Known Sky opens existing .sidereal files and saves new atlases as .knownsky.
+
+
+Try the included handbook
+  After opening your profile and atlas, choose My atlases at the lower left,
+  then Import handbook example > Add and open. Open Constellations >
+  First 30 minutes for a short session. Worked examples > Trace a method
+  has copyable C# and a revision rocket. The source pages open full size
+  when you click them in a lesson's notes.
+
+Exchange atlases
+  Workspace > Share this atlas lets you name a .knownsky file and choose
+  where to save it. Send that file to a classmate. To open their file,
+  choose My atlases > Import file, review the preview and select Add and
+  open. Each imported atlas is a separate editable copy in that profile.
+  My atlases > Personal atlas takes you back. Shared copies start with
+  fresh revision scores. Export atlas with images and Restore atlas are
+  the backup controls for transferring your own progress between PCs.
+
+Start the tutorial
+  After liftoff, choose Start tutorial on the First-flight tutorial screen.
+  On a shared installation, choose a profile first. The welcome screen
+  stays until you choose. Guide in the top bar opens it again at any time.
+  The tutorial runs in a temporary sample atlas. Pause tutorial returns to
+  your notes and remembers the stop for that profile. Export a practice
+  atlas before leaving if you want to keep edits to the example.
+
+See the launch
+  Guide > Replay launch plays the pixel rocket animation once.
+  Workspace > Appearance > Launch animation sets the per-profile preference.
+  Follow Windows shows a still when Windows has reduced motion enabled.
+  Always animate plays the full liftoff. Off opens the next screen directly.
+  Esc or Skip launch skips the current flight.
+
+Share one PC
+  Existing notes, images and revision progress appear in My atlas.
+  Choose Profiles > New profile, enter a name, choose a mission patch and
+  select Create profile. The new person's own atlas starts empty.
+  Profiles > Open profile switches people. Edit profile changes the name
+  or patch. Each person gets their own theme, tutorial and saved map view.
+
+Try a landing
+  At the tutorial's revision stop choose Start revision. Decision trees has
+  two of three questions covered. Reveal the remaining answer and select
+  I knew it if you recalled it. Return to atlas to watch the rocket land.
+
+Study offline
+  Click Atlas, then + Subject to create your first galaxy. Drag to pan,
+  scroll to zoom and double-click to enter an object. In Edit note use
+  + Image, drop a file or paste a screenshot at the caret.
+  Workspace > Export atlas with images creates a portable backup of the
+  current atlas. Restore into the profile you want to receive it.
+
+The full C# source is in KnownSky.sln. README.md maps the features to the
+code. Known Sky works offline without a subscription.
