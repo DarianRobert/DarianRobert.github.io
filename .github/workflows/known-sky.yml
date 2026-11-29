@@ -35,10 +35,28 @@ jobs:
         run: |
           dotnet publish src/KnownSky/KnownSky.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o "$env:RUNNER_TEMP/known-sky"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $zip = "$env:RUNNER_TEMP/Known_Sky_Windows_x64.zip"
-          git archive --format=zip "--output=$zip" HEAD:projects/known-sky
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Compress-Archive -LiteralPath "$env:RUNNER_TEMP/known-sky/KnownSky.exe" -Update -DestinationPath $zip
+      - name: Assemble and verify the download
+        shell: python
+        run: |
+          import os
+          import pathlib
+          import subprocess
+          import zipfile
+          root = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          archive = temp / "Known_Sky_Windows_x64.zip"
+          tree = "HEAD:projects/known-sky"
+          def git(*args):
+              return subprocess.check_output(["git", "-c", "core.autocrlf=false", *args], cwd=root)
+          tracked = git("ls-tree", "-r", "-z", "--name-only", tree).decode().rstrip("\0").split("\0")
+          git("archive", "--format=zip", f"--output={archive}", tree)
+          with zipfile.ZipFile(archive, "a", zipfile.ZIP_DEFLATED) as package:
+              package.write(temp / "known-sky" / "KnownSky.exe", "KnownSky.exe")
+          with zipfile.ZipFile(archive) as package:
+              files = {i.filename for i in package.infolist() if not i.is_dir()}
+              assert files == set(tracked) | {"KnownSky.exe"}
+              assert {"KnownSky.sln", "Examples/Graduate_Software_Engineering_Handbook.knownsky", "notices/COMPONENTS.md"} <= files
+              assert package.testzip() is None
       - uses: actions/upload-artifact@v4
         with:
           name: known-sky-windows
@@ -61,8 +79,15 @@ jobs:
         run: |
           version=$(python3 -c "import xml.etree.ElementTree as E; print(E.parse('projects/known-sky/src/KnownSky/KnownSky.csproj').findtext('.//Version'))")
           tag="known-sky-v$version"
+          asset="Known_Sky_Windows_x64.zip"
           if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" Known_Sky_Windows_x64.zip --target "$GITHUB_SHA" --title "Known Sky $version" --notes "Extract the Windows x64 package and open KnownSky.exe. The C# source, examples and third-party notices are included."
+            gh release create "$tag" "$asset" --target "$GITHUB_SHA" --title "Known Sky $version" --notes "Extract the Windows x64 package and open KnownSky.exe. The C# source, examples and third-party notices are included."
+          else
+            mkdir -p previous
+            gh release download "$tag" --pattern "$asset" --dir previous
+            if ! python3 -c "import sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); sys.exit(0 if {'KnownSky.exe','KnownSky.sln','Examples/Graduate_Software_Engineering_Handbook.knownsky','notices/COMPONENTS.md'} <= set(z.namelist()) and z.testzip() is None else 1)" "previous/$asset"; then
+              gh release upload "$tag" "$asset" --clobber
+            fi
           fi
 
   windows-interface:
