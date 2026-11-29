@@ -6,7 +6,7 @@ Source for my [portfolio](https://darianrobert.github.io/), hosted on GitHub Pag
 
 Known Sky is my personal C# and WPF desktop project for Windows. It turns subjects and topics into a map you can explore, with offline notes, diagram annotations, recall questions and a study planner.
 
-[View source and setup guide](https://github.com/DarianRobert/DarianRobert.github.io/tree/main/projects/known-sky) · [Download for Windows x64](https://github.com/DarianRobert/DarianRobert.github.io/releases/download/known-sky-v1.5.1/Known_Sky_Windows_x64.zip) · [See the portfolio entry](https://darianrobert.github.io/#known-sky-title)
+[View source and setup guide](https://github.com/DarianRobert/Known-Sky) · [Download for Windows x64](https://github.com/DarianRobert/Known-Sky/releases/download/v1.5.1/Known_Sky_Windows_x64.zip) · [See the portfolio entry](https://darianrobert.github.io/#known-sky-title)
 
 ## Built with
 
